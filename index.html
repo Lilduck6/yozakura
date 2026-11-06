@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yozakura — Ryokan dans l’Estérel</title>
+  <meta name="description" content="Yozakura, ryokan de huit chambres dans l'Estérel : tatamis, bain de pierre ouvert la nuit, dîner kaiseki en chambre et cérémonie du thé à l'aube, sous les cerisiers.">
+  <!-- Maquette : retirer la ligne suivante pour que le site soit référencé. -->
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#15060f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315060f'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ee91c3'/%3E%3Cg fill='%23f7c5dc'%3E%3Ccircle cx='16' cy='7.5' r='4'/%3E%3Ccircle cx='24' cy='13.5' r='4'/%3E%3Ccircle cx='21' cy='23' r='4'/%3E%3Ccircle cx='11' cy='23' r='4'/%3E%3Ccircle cx='8' cy='13.5' r='4'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffb866'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Shippori+Mincho:wght@500&text=%E5%A4%9C%E6%A1%9C&display=swap">
+  <link rel="stylesheet" href="css/styles.css?v=26">
+  <script>
+    // Avant le premier rendu : mouvement réduit ou non.
+    (() => {
+      const h = document.documentElement;
+      h.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]calme/.test(location.search)) h.classList.add('calme');
+    })();
+  </script>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/+esm",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+    }
+  }
+  </script>
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/+esm">
+  <script type="module" src="js/main.js?v=26"></script>
+</head>
+<body class="charge">
+  <a class="evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- Repli sans WebGL : un ciel dessiné, une lune, un portique -->
+  <div class="fond-fixe" aria-hidden="true">
+    <span class="fond-fixe__lune"></span>
+    <svg viewBox="0 0 200 160" focusable="false"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="square"><path d="M40 150V54M160 150V54M18 40Q100 54 182 40M44 74H156"/></g></svg>
+  </div>
+  <canvas class="webgl" aria-hidden="true"></canvas>
+  <div class="voile" aria-hidden="true"></div>
+  <p class="ghost" aria-hidden="true">YOZAKURA</p>
+
+  <header class="entete">
+    <a class="logo" href="#haut" data-aller="0"><span class="logo__kanji" lang="ja" aria-hidden="true">夜桜</span>Yozakura</a>
+    <nav class="pilule" aria-label="Chapitres">
+      <a href="#auberge" data-aller="2">L’auberge</a>
+      <a href="#tarifs" data-aller="3">Tarifs</a>
+      <a href="#chambres" data-aller="4">Chambres</a>
+      <a href="#reserver" data-aller="7">Contact</a>
+    </nav>
+    <div class="entete__droite">
+      <p class="horloge" aria-hidden="true"><span class="horloge__h">21:00:00</span><span class="horloge__l">Nuit de la floraison</span></p>
+      <a class="bouton bouton--petit" href="mailto:sejour@yozakura.example?subject=R%C3%A9servation%20%C3%A0%20Yozakura">Réserver</a>
+    </div>
+  </header>
+
+  <!-- L'arc de la nuit : un point (la lune) le parcourt au défilement -->
+  <svg class="arc" viewBox="0 0 240 44" aria-hidden="true" focusable="false">
+    <path d="M4 38 Q120 -12 236 38" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+    <circle class="arc__lune" r="3.2" cx="4" cy="38" fill="currentColor"/>
+  </svg>
+  <p class="defil" aria-hidden="true"><span class="defil__n">00</span> % · défilement</p>
+
+  <!-- Textes, un chapitre à la fois -->
+  <main class="plan plan--textes" id="contenu">
+    <article class="ch ch--0" data-ch="0" aria-labelledby="h-0">
+      <div class="ch__bas">
+        <p class="etiquette">Yozakura · l’ouverture</p>
+        <h1 class="titre" id="h-0">Yozakura</h1>
+        <p class="mini">Ryokan de huit chambres sous les cerisiers de l’Estérel.<br>Une nuit pour arriver, une aube pour comprendre.</p>
+        <div class="actions">
+          <a class="bouton bouton--ligne" href="#seuil" data-aller="1">Entrer</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="ch ch--1" data-ch="1" aria-labelledby="h-1">
+      <div class="ch__bloc">
+        <h2 class="enonce" id="h-1">Vu d’ailleurs, ce ne sont que des pétales. Vu d’ici, c’est un seuil.</h2>
+        <p class="lead">Vingt mille pétales dérivent dans la nuit. D’un seul point de vue, ils dessinent un portique&nbsp;: celui du ryokan. Le franchir, c’est quitter la route.</p>
+        <div class="actions">
+          <a class="bouton" href="mailto:sejour@yozakura.example?subject=R%C3%A9servation%20%C3%A0%20Yozakura">Réserver une chambre</a>
+          <a class="bouton bouton--ligne" href="#chambres" data-aller="4">Explorer les chambres</a>
+        </div>
+      </div>
+      <p class="ch__pied etiquette">Estérel, Var · arrivée dès 16&nbsp;h · ouvert d’avril à novembre</p>
+    </article>
+
+    <article class="ch ch--2" data-ch="2" aria-labelledby="h-2">
+      <div class="ch__bloc">
+        <p class="etiquette">L’auberge · saison des cerisiers</p>
+        <h2 class="enonce" id="h-2">Une floraison n’est pas un miracle. C’est un calendrier tenu. Chaque pétale de cette nuit sait où se poser, chaque séjour saura pourquoi il existe.</h2>
+        <p class="lead lead--petit">Huit chambres, un bain de pierre, un jardin. Rien d’autre, et rien de trop.</p>
+        <dl class="faits">
+          <div><dt>Les chambres</dt><dd>Huit chambres à tatamis, sans télévision, ouvertes sur le jardin.</dd></div>
+          <div><dt>Le bain</dt><dd>Un onsen de pierre sous les arbres, ouvert toute la nuit.</dd></div>
+          <div><dt>Le repas</dt><dd>Un dîner kaiseki de huit plats, servi en chambre.</dd></div>
+        </dl>
+        <div class="actions">
+          <a class="lien" href="mailto:sejour@yozakura.example?subject=R%C3%A9servation%20%C3%A0%20Yozakura">Réserver</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="ch ch--3" data-ch="3" aria-labelledby="h-3">
+      <div class="ch__bloc">
+        <p class="etiquette">Tarifs · saison 2027</p>
+        <h2 class="enonce" id="h-3">Trois chambres. Une seule sève.</h2>
+        <p class="lead lead--petit">Les prix sont donnés par nuit, petit-déjeuner compris. Le dîner et la cérémonie du thé se choisissent à part.</p>
+        <div class="cartes">
+          <article class="carte-prix">
+            <p class="etiquette">Chambre Sakura</p>
+            <p class="carte-prix__montant">240&nbsp;€</p>
+            <ul><li>Tatami, vue sur le jardin</li><li>Petit-déjeuner inclus</li><li>Bain commun, ouvert la nuit</li></ul>
+          </article>
+          <article class="carte-prix">
+            <p class="etiquette">Pavillon Yoake</p>
+            <p class="carte-prix__montant">520&nbsp;€</p>
+            <ul><li>Onsen privé, jardin clos</li><li>Petit-déjeuner inclus</li><li>Thé à l’aube offert</li></ul>
+          </article>
+        </div>
+      </div>
+    </article>
+
+    <article class="ch ch--4" data-ch="4" aria-labelledby="h-4">
+      <div class="ch__bloc">
+        <p class="etiquette">Les chambres · huit lanternes</p>
+        <h2 class="enonce" id="h-4">Huit chambres, huit lanternes.</h2>
+        <p class="lead lead--petit">Chaque chambre porte la sienne. Survolez-en une, la lanterne s’allume.</p>
+        <ol class="chambres" data-chambres>
+          <li><a class="chambre" href="mailto:sejour@yozakura.example?subject=Chambre%20Sakura" data-n="0"><span class="chambre__n">01</span><span class="chambre__nom">Sakura</span><span class="chambre__meta">tatami · jardin · 240 €</span></a></li>
+          <li><a class="chambre" href="mailto:sejour@yozakura.example?subject=Chambre%20Tsuki" data-n="1"><span class="chambre__n">02</span><span class="chambre__nom">Tsuki</span><span class="chambre__meta">bain privé · eau · 360 €</span></a></li>
+          <li><a class="chambre" href="mailto:sejour@yozakura.example?subject=Pavillon%20Yoake" data-n="2"><span class="chambre__n">03</span><span class="chambre__nom">Yoake</span><span class="chambre__meta">pavillon · onsen · 520 €</span></a></li>
+          <li><a class="chambre" href="mailto:sejour@yozakura.example?subject=Chambre%20Kaze" data-n="3"><span class="chambre__n">04</span><span class="chambre__nom">Kaze</span><span class="chambre__meta">terrasse · vent · 240 €</span></a></li>
+          <li><a class="chambre" href="mailto:sejour@yozakura.example?subject=Chambre%20Mizu" data-n="4"><span class="chambre__n">05</span><span class="chambre__nom">Mizu</span><span class="chambre__meta">au bord de l’eau · 290 €</span></a></li>
+          <li><a class="chambre" href="mailto:sejour@yozakura.example?subject=Chambre%20Hoshi" data-n="5"><span class="chambre__n">06</span><span class="chambre__nom">Hoshi</span><span class="chambre__meta">toit ouvrant · étoiles · 320 €</span></a></li>
+          <li><a class="chambre" href="mailto:sejour@yozakura.example?subject=Chambre%20Kumo" data-n="6"><span class="chambre__n">07</span><span class="chambre__nom">Kumo</span><span class="chambre__meta">mezzanine · nuages · 260 €</span></a></li>
+          <li><a class="chambre" href="mailto:sejour@yozakura.example?subject=Chambre%20Hana" data-n="7"><span class="chambre__n">08</span><span class="chambre__nom">Hana</span><span class="chambre__meta">grande chambre · fleurs · 380 €</span></a></li>
+        </ol>
+        <p class="infobulle" data-infobulle aria-live="polite" hidden></p>
+      </div>
+    </article>
+
+    <article class="ch ch--5" data-ch="5" aria-labelledby="h-5">
+      <div class="ch__centre">
+        <h2 class="enonce enonce--centre" id="h-5">Aucune fleur ne s’ouvre par hasard.</h2>
+        <p class="lead lead--petit">Ici chaque détail est pensé des mois avant&nbsp;: les tatamis tressés à la main, le cèdre brûlé à la japonaise, le riz vieilli un an. Le reste, c’est de la patience.</p>
+      </div>
+    </article>
+
+    <article class="ch ch--6" data-ch="6" aria-labelledby="h-6">
+      <div class="ch__centre ch__centre--bas">
+        <h2 class="enonce enonce--centre enonce--petit" id="h-6">L’aube se lève à 05&nbsp;h&nbsp;11.</h2>
+        <p class="lead lead--petit">Le thé est servi dans le jardin, face à l’eau. Personne ne parle beaucoup.</p>
+        <div class="actions">
+          <a class="bouton bouton--ligne" href="mailto:sejour@yozakura.example?subject=R%C3%A9servation%20%C3%A0%20Yozakura">Réserver une nuit</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="ch ch--7" data-ch="7" aria-labelledby="h-7">
+      <div class="pied">
+        <div class="pied__col">
+          <p class="pied__logo"><span class="logo__kanji" lang="ja" aria-hidden="true">夜桜</span>Yozakura</p>
+          <p class="mini">Ryokan de huit chambres dans l’Estérel, à Fréjus. Tatamis, bain de pierre, dîner kaiseki, thé à l’aube.</p>
+        </div>
+        <ul class="pied__col pied__liens">
+          <li><a href="#sakura" data-aller="4">Sakura</a></li><li><a href="#tsuki" data-aller="4">Tsuki</a></li><li><a href="#yoake" data-aller="4">Yoake</a></li><li><a href="#kaze" data-aller="4">Kaze</a></li>
+          <li><a href="#mizu" data-aller="4">Mizu</a></li><li><a href="#hoshi" data-aller="4">Hoshi</a></li><li><a href="#kumo" data-aller="4">Kumo</a></li><li><a href="#hana" data-aller="4">Hana</a></li>
+        </ul>
+        <address class="pied__col pied__contact">
+          <p class="etiquette">Contact</p>
+          <p><a href="tel:+33400000000">04 00 00 00 00</a></p>
+          <p><a href="mailto:sejour@yozakura.example?subject=R%C3%A9servation%20%C3%A0%20Yozakura">sejour@yozakura.example</a></p>
+          <p>Chemin des Cerisiers, Estérel<br>83600 Fréjus</p>
+          <p>Arrivée dès 16&nbsp;h · départ à 11&nbsp;h</p>
+        </address>
+      </div>
+      <h2 class="enonce enonce--centre enonce--pied" id="h-7">La nuit a fait son œuvre.</h2>
+      <p class="legal etiquette">© 2026 Yozakura · Maquette : adresse, tarifs et contacts d’exemple</p>
+    </article>
+  </main>
+
+  <!-- Espace de défilement : une plage par chapitre (la hauteur est en vh) -->
+  <div class="parcours" aria-hidden="true">
+    <section id="haut" style="--h:200"></section>
+    <section id="seuil" style="--h:180"></section>
+    <section id="auberge" style="--h:170"></section>
+    <section id="tarifs" style="--h:150"></section>
+    <section id="chambres" style="--h:200"></section>
+    <section id="hasard" style="--h:170"></section>
+    <section id="aube" style="--h:170"></section>
+    <section id="reserver" style="--h:170"></section>
+  </div>
+
+  <div class="curseur" aria-hidden="true"><span class="curseur__rond"></span><span class="curseur__point"></span></div>
+  <div class="chargeur" aria-hidden="true"><span class="chargeur__nom etiquette">Yozakura</span><span class="chargeur__trait"></span></div>
+</body>
+</html>

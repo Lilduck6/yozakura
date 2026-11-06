@@ -1,0 +1,17 @@
+
+# --- sauvegarde GitHub (genere) ---
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+.dev.vars
+*.key
+*.pem
+.wrangler/
+*.zip
+Thumbs.db
+.DS_Store
