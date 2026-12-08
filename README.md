@@ -2,9 +2,9 @@
 
 Site d'un ryokan (auberge japonaise) imaginaire dans l'Estérel : un cerisier en 3D, de nuit, et le défilement mène jusqu'à l'aube. **Maquette de démonstration** : la maison, les tarifs et les contacts sont inventés.
 
-[![Aperçu animé du site : un cerisier rose en 3D sous la pleine lune, une nuée de pétales, puis la liste des chambres avec leurs lanternes](media/apercu.gif)](media/visite.mp4)
+![Aperçu animé du site : un cerisier rose en 3D sous la pleine lune, une nuée de pétales, puis la liste des chambres avec leurs lanternes](media/apercu.gif)
 
-**[Voir la visite complète en vidéo](media/visite.mp4)** (52 secondes, avec musique, 7 Mo)
+**[Télécharger la visite complète en vidéo](https://github.com/Lilduck6/yozakura/raw/main/media/visite.mp4)** (52 secondes, avec musique, 7 Mo)
 
 ## Ce que montre la vidéo
 
